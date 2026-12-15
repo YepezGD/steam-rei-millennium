@@ -70,23 +70,27 @@ if (-not $ThemeSrc -or -not (Test-Path (Join-Path $ThemeSrc 'skin.json'))) {
     }
     $SourceDir = Join-Path $CacheRoot 'src'
 
-    if (-not (Test-Path (Join-Path $CacheRoot 'src\steam-rei-millennium-main\theme\skin.json'))) {
-        Write-Log "Descargando el tema en $SourceDir ..."
-        $Zip = Join-Path ([System.IO.Path]::GetTempPath()) 'steam-rei-millennium-main.zip'
-        try {
-            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-            Invoke-WebRequest -Uri $RepoUrl -OutFile $Zip -UseBasicParsing
-            if (Test-Path $SourceDir) { Remove-Item $SourceDir -Recurse -Force }
-            New-Item -ItemType Directory -Path $SourceDir -Force | Out-Null
-            Expand-Archive -LiteralPath $Zip -DestinationPath $SourceDir -Force
-            Remove-Item $Zip -Force -ErrorAction SilentlyContinue
-        } catch {
+    $RepoDir = Join-Path $SourceDir 'steam-rei-millennium-main'
+    $Inner   = Join-Path $RepoDir 'install.ps1'
+
+    # Se descarga siempre para no quedarse con una copia antigua en caché.
+    Write-Log "Descargando el tema en $SourceDir ..."
+    $Zip = Join-Path ([System.IO.Path]::GetTempPath()) 'steam-rei-millennium-main.zip'
+    try {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+        Invoke-WebRequest -Uri $RepoUrl -OutFile $Zip -UseBasicParsing
+        if (Test-Path $SourceDir) { Remove-Item $SourceDir -Recurse -Force }
+        New-Item -ItemType Directory -Path $SourceDir -Force | Out-Null
+        Expand-Archive -LiteralPath $Zip -DestinationPath $SourceDir -Force
+        Remove-Item $Zip -Force -ErrorAction SilentlyContinue
+    } catch {
+        if (Test-Path $Inner) {
+            Write-Warn "No se pudo actualizar el tema; se usa la copia en caché."
+        } else {
             Write-Die "No se pudo descargar el repositorio: $($_.Exception.Message)"
         }
     }
 
-    $RepoDir = Join-Path $SourceDir 'steam-rei-millennium-main'
-    $Inner   = Join-Path $RepoDir 'install.ps1'
     if (-not (Test-Path $Inner)) { Write-Die "El paquete descargado no contiene install.ps1." }
 
     $PassArgs = @{}
