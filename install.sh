@@ -17,7 +17,7 @@ set -euo pipefail
 THEME_NAME="ReiAyanami"
 THEME_DISPLAY="Rei Ayanami"
 
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
 THEME_SRC="$HERE/theme"
 
 # Si se ejecuta con `bash -c "$(curl ...)"`, no hay theme/ junto al script:
