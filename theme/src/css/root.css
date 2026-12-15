@@ -1,0 +1,21 @@
+:root {
+    /* Rei Ayanami — REI ICE / MAGI palette (matches the desktop rice) */
+    --st-accent-1: 90, 174, 224;
+    --st-accent-2: 127, 196, 232;
+    --st-color-1: 11, 17, 24;
+    --st-color-2: 19, 29, 39;
+    --st-color-3: 8, 13, 20;
+    --st-color-4: 24, 36, 48;
+    --st-color-5: 59, 82, 101;
+    --st-color-6: 40, 56, 72;
+    --st-background: 7, 10, 18;
+    --st-red: 226, 58, 78;
+    --st-red-hover: 255, 90, 108;
+    --st-green: 111, 207, 151;
+    --st-green-hover: 143, 227, 176;
+    --st-blue: 90, 174, 224;
+    --st-blue-hover: 127, 196, 232;
+    --st-yellow: 242, 201, 76;
+    --st-yellow-hover: 255, 217, 122;
+    --st-border-radius: 0px;
+}

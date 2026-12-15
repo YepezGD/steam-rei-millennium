@@ -1,0 +1,8 @@
+/* Rei Ayanami — face close-up (default) */
+
+:root {
+    --rei-app-art:
+        radial-gradient(ellipse at 50% 12%, rgba(7, 10, 18, 0.0) 0%, rgba(7, 10, 18, 0.06) 46%, rgba(7, 10, 18, 0.70) 100%),
+        linear-gradient(180deg, rgba(7, 10, 18, 0.26) 0%, rgba(7, 10, 18, 0.02) 7%, rgba(7, 10, 18, 0.08) 30%, rgba(7, 10, 18, 0.32) 56%, rgba(7, 10, 18, 0.82) 100%),
+        url("https://millennium.host/v1/themes/ReiAyanami/assets/rei-hero.webp");
+}

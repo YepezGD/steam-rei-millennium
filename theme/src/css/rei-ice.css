@@ -1,0 +1,150 @@
+/* ============================================================
+   REI ICE // MAGI SYSTEM
+   Port of the desktop rice aesthetic into SpaceTheme:
+   deep navy, ice cyan, Rei red, square corners, hairlines,
+   scanlines and the Rei artwork glowing through glass panels.
+   ============================================================ */
+
+/* ---- Wallpaper behind the whole client ---- */
+._1rDh5rXSFZJOqCa4UpnI4z.ContentFrame {
+    background-color: rgb(7, 10, 18) !important;
+    background-image: var(--rei-app-art, none);
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+}
+
+._1ENHEsrSLcTRtPQFl1F-wL.Wrapper {
+    background-color: transparent !important;
+}
+
+/* Keep the outer frame solid so the inset keeps a crisp border */
+._3mz8wQ6Q44B8P7pzPP4Iyw.AppDetailsFrame,
+._3mz8wQ6Q44B8P7pzPP4Iyw.OuterFrame {
+    background-color: rgb(7, 10, 18) !important;
+    background-image: none !important;
+}
+
+/* Hyprland-style 1px active border around the client */
+._3mz8wQ6Q44B8P7pzPP4Iyw.OuterFrame {
+    box-shadow: inset 0 0 0 1px rgba(90, 174, 224, 0.55);
+}
+
+/* Home area goes transparent so the art breathes through */
+._2gSXCB6PbOlMxslr8hm6dm {
+    background-color: transparent !important;
+    background-image: none !important;
+    text-shadow: 0 1px 2px rgba(3, 6, 12, 0.85);
+}
+
+/* ---- Sidebar: smoked glass with a cyan hairline ---- */
+._2TKEazUUS3TlniZfpc8OOe.GameListHomeAndSearch {
+    background-color: rgba(8, 13, 22, 0.60) !important;
+    border-right: 1px solid rgba(90, 174, 224, 0.22);
+    text-shadow: 0 1px 2px rgba(3, 6, 12, 0.9);
+}
+
+._3pSPluBgf0NeR1kkCLWMhR {
+    background-color: transparent !important;
+    border: 1px solid transparent;
+}
+
+._3pSPluBgf0NeR1kkCLWMhR.Selected {
+    background-color: rgba(11, 17, 24, 0.45) !important;
+    border-color: rgba(90, 174, 224, 0.35);
+    box-shadow: inset 2px 0 0 rgb(90, 174, 224);
+}
+
+/* ---- What's New: frosted glass ---- */
+._17uEBe5Ri8TMsnfELvs8-N {
+    background-color: rgba(9, 14, 23, 0.26) !important;
+    border: 1px solid rgba(90, 174, 224, 0.16) !important;
+    backdrop-filter: blur(10px) saturate(1.1);
+    -webkit-backdrop-filter: blur(10px) saturate(1.1);
+    box-shadow: 0 18px 40px rgba(3, 6, 12, 0.35);
+}
+
+._3YO5BpDmZERh_G8kaWbaSJ.PartnerEventRowCapsule.Panel {
+    background-color: rgba(9, 14, 23, 0.34) !important;
+    border-color: rgba(90, 174, 224, 0.14) !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+/* ---- Glass shelves on the home page ---- */
+._2tC_c87MH67xQM7Y0pVyXm {
+    background-color: rgba(11, 17, 24, 0.30) !important;
+    border: 1px solid rgba(90, 174, 224, 0.16) !important;
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    box-shadow: 0 18px 40px rgba(3, 6, 12, 0.35);
+}
+
+._2aw5aUUo3lrK6wxJb4_ms5 {
+    background-color: rgba(11, 17, 24, 0.30) !important;
+    border: 1px solid rgba(90, 174, 224, 0.16) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+._2aw5aUUo3lrK6wxJb4_ms5:hover {
+    background-color: rgba(19, 29, 39, 0.48) !important;
+    border-color: rgba(90, 174, 224, 0.42);
+}
+
+/* Hairline borders on news cards */
+._3YO5BpDmZERh_G8kaWbaSJ,
+._2tC_c87MH67xQM7Y0pVyXm .Showcase {
+    border-color: rgba(90, 174, 224, 0.12);
+}
+
+/* ---- Titlebar ---- */
+._3Z7VQ1IMk4E3HsHvrkLNgo {
+    border-bottom: 1px solid rgba(90, 174, 224, 0.22);
+    background: rgba(7, 10, 18, 0.72) !important;
+}
+
+._19axKcqYRuaJ8vdYKYmtTQ,
+._2Lu3d-5qLmW4i19ysTt2jT {
+    font-family: "Rajdhani", "Motiva Sans", sans-serif !important;
+    letter-spacing: 0.12em;
+}
+
+/* ---- Typography: Rajdhani for titles, JetBrains Mono for data ---- */
+[class*="Title"]:not([class*="Icon"]),
+[class*="Heading"],
+[class*="SectionTitle"] {
+    font-family: "Rajdhani", "Motiva Sans", sans-serif !important;
+    letter-spacing: 0.02em;
+}
+
+[class*="Label"],
+[class*="Caption"],
+[class*="Note"],
+[class*="Meta"],
+[class*="Footnote"] {
+    font-family: "JetBrains Mono", "Noto Sans Mono", monospace !important;
+    letter-spacing: 0.03em;
+}
+
+button,
+[role="button"] {
+    font-family: "Rajdhani", "Motiva Sans", sans-serif !important;
+    letter-spacing: 0.04em;
+}
+
+/* ---- MAGI scanlines over the whole client ---- */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(232, 242, 250, 0.028) 0px,
+        rgba(232, 242, 250, 0.028) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    opacity: 0.55;
+}

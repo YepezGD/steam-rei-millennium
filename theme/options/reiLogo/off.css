@@ -1,0 +1,11 @@
+/* Restore Steam's own logo in the home button */
+
+._3x1HklzyDs4TEjACrRO2tB ._3pSPluBgf0NeR1kkCLWMhR ._1ooROmAgkhoBH_o65yl9dJ {
+    background-image: none !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+._3x1HklzyDs4TEjACrRO2tB ._1ooROmAgkhoBH_o65yl9dJ svg {
+    display: block !important;
+}

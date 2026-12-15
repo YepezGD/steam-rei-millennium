@@ -1,0 +1,8 @@
+/* Rei Ayanami — vaporwave artwork */
+
+:root {
+    --rei-app-art:
+        radial-gradient(ellipse at 50% 16%, rgba(5, 9, 16, 0.0) 0%, rgba(7, 13, 23, 0.12) 48%, rgba(5, 9, 16, 0.80) 100%),
+        linear-gradient(180deg, rgba(5, 9, 16, 0.36) 0%, rgba(7, 13, 23, 0.06) 10%, rgba(7, 13, 23, 0.20) 42%, rgba(5, 9, 16, 0.46) 64%, rgba(5, 9, 16, 0.86) 100%),
+        url("https://millennium.host/v1/themes/ReiAyanami/assets/rei-vaporwave.webp");
+}
