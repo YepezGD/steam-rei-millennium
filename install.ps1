@@ -89,11 +89,11 @@ if (-not $ThemeSrc -or -not (Test-Path (Join-Path $ThemeSrc 'skin.json'))) {
     $Inner   = Join-Path $RepoDir 'install.ps1'
     if (-not (Test-Path $Inner)) { Write-Die "El paquete descargado no contiene install.ps1." }
 
-    $PassArgs = @()
-    if ($DryRun)     { $PassArgs += '-DryRun' }
-    if ($Restart)    { $PassArgs += '-Restart' }
-    if ($Uninstall)  { $PassArgs += '-Uninstall' }
-    if ($SteamDir)   { $PassArgs += @('-SteamDir', $SteamDir) }
+    $PassArgs = @{}
+    if ($DryRun)    { $PassArgs['DryRun'] = $true }
+    if ($Restart)   { $PassArgs['Restart'] = $true }
+    if ($Uninstall) { $PassArgs['Uninstall'] = $true }
+    if ($SteamDir)  { $PassArgs['SteamDir'] = $SteamDir }
     & $Inner @PassArgs
     exit $LASTEXITCODE
 }
